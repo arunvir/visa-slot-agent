@@ -50,7 +50,7 @@ visa_types:
     - h-4-regular
 
 # Your local timezone for alerts (the tracker reports UTC).
-local_timezone: "America/Indiana/Indianapolis"
+local_timezone: "Asia/Kolkata"
 
 # Send a prediction digest once a day at this local hour (0-23). -1 = off.
 daily_digest_hour: 8
