@@ -156,10 +156,10 @@ function render(){
   $("wins").innerHTML=p.top_windows.map(w=>`<div class="win"><div><div style="font-weight:600">${w.ist}</div><div class="small">Next: ${fmtLocal(w.next_start_utc)}</div></div><div style="min-width:70px;text-align:right"><div class="mono">${w.share}%</div><div class="bar" style="width:${Math.max(6,w.share)}%;margin-left:auto"></div></div></div>`).join("");
 
   const bl=D.best_locations[fam]||[];
-  $("posts").innerHTML=bl.length?bl.map((b,i)=>`<div class="win"><div><b style="color:var(--ink)">${i+1}. ${b.location}</b></div><div>${b.sightings_30d} drops · ~${b.median_lead_days}d out</div></div>`).join(""):"Not enough data yet.";
+  $("posts").innerHTML=bl.length?bl.map((b,i)=>`<div class="win"><div><b style="color:var(--ink)">${i+1}. ${esc(b.location)}</b></div><div>${b.sightings_30d} drops · ~${b.median_lead_days}d out</div></div>`).join(""):"Not enough data yet.";
 
   const rows=D.recent.filter(r=>r.family===fam).slice(0,60);
-  $("recent").innerHTML=rows.length?rows.map(r=>`<tr><td>${fmtLocal(r.seen_utc)}</td><td>${r.location}</td><td>${r.visa_label}</td><td><b>${fmtDate(r.earliest_date)}</b></td><td>${r.slots??"N/A"}</td><td>${r.total_dates??"N/A"}</td></tr>`).join(""):`<tr><td colspan="6" class="small">No sightings in the last 14 days.</td></tr>`;
+  $("recent").innerHTML=rows.length?rows.map(r=>`<tr><td>${fmtLocal(r.seen_utc)}</td><td>${esc(r.location)}</td><td>${esc(r.visa_label)}</td><td><b>${fmtDate(r.earliest_date)}</b></td><td>${r.slots??"N/A"}</td><td>${r.total_dates??"N/A"}</td></tr>`).join(""):`<tr><td colspan="6" class="small">No sightings in the last 14 days.</td></tr>`;
 }
 function blockLabel(b){const f=h=>{h%=24;return `${(h%12)||12} ${h<12?"AM":"PM"}`};return `${f(b*2)}–${f(b*2+2)}`}
 
@@ -173,7 +173,7 @@ document.addEventListener("mousemove",e=>{
 
 fetch("data.json?"+Date.now()).then(r=>r.json()).catch(()=>window.__DATA__).then(d=>{
   D=d||window.__DATA__; fam=D.families[0];
-  $("tabs").innerHTML=D.families.map(f=>`<button class="tab" data-f="${f}">${f}</button>`).join("");
+  $("tabs").innerHTML=D.families.map(f=>`<button class="tab" data-f="${esc(f)}">${esc(f)}</button>`).join("");
   $("tabs").onclick=e=>{const t=e.target.closest(".tab");if(t){fam=t.dataset.f;render()}};
   $("updated").textContent="Updated "+fmtLocal(D.generated_utc)+` · group of ${D.group_size}`;
   if(D.fetch_errors&&D.fetch_errors.length)$("errs").textContent=` ${D.fetch_errors.length} page(s) failed on last run.`;
