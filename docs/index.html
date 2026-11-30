@@ -113,6 +113,13 @@ const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const hr=h=>{h%=24;return `${(h%12)||12}${h<12?'a':'p'}`};
 let D, fam;
 const $=id=>document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+}[c]));
 const fmtDate=s=>new Date(s+"T00:00:00").toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
 const fmtLocal=s=>new Date(s).toLocaleString(undefined,{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
 
