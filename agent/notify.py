@@ -23,7 +23,7 @@ def send(text: str) -> bool:
                           json={"chat_id": chat, "text": chunk, "parse_mode": "HTML",
                                 "disable_web_page_preview": True}, timeout=20)
         if not r.ok:
-            print("Telegram error:", r.status_code, r.text[:200])
+            print("Telegram error:", r.status_code)
             return False
     return True
 
